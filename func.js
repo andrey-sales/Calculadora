@@ -1,75 +1,53 @@
-$(document).ready(function(){
+$(document).ready(function () {
 
-    $("#BtSomar").click(function()
-    {
-        var valor1 = parseInt($("#valor1").val());
-        var valor2 = parseInt($("#valor2").val());
+    function lerValor(campo) {
+        var texto = $(campo).val().trim().replace(",", ".");
+        return texto === "" ? NaN : Number(texto);
+    }
 
-        var resultado = valor1 + valor2;
+    function formatar(numero) {
+        return String(Number(numero.toPrecision(12))).replace(".", ",");
+    }
 
-        $("#resultado1").val(resultado);
-    });
+    function mostrar(saida, texto, erro) {
+        $(saida).text(texto).toggleClass("erro", erro);
+    }
 
-    $("#BtSubtrair").click(function()
-    {
-        var valor3 = parseInt($("#valor3").val());
-        var valor4 = parseInt($("#valor4").val());
+    function configurar(botao, limpar, campo1, campo2, saida, operacao) {
+        var conta = $(botao).closest("form");
 
-        var subtrair = valor3 - valor4;
-        $("#resultado2").val(subtrair);
-    });
+        conta.on("submit", function (evento) {
+            evento.preventDefault();
+            var a = lerValor(campo1);
+            var b = lerValor(campo2);
 
-    $("#BtMultiplicar").click(function()
-    {
-        var valor5 = parseInt($("#valor5").val());
-        var valor6 = parseInt($("#valor6").val());
+            if (!Number.isFinite(a) || !Number.isFinite(b)) {
+                mostrar(saida, "Digite 2 números", true);
+                $(Number.isFinite(a) ? campo2 : campo1).trigger("focus");
+                return;
+            }
 
-        var multiplicar = valor5 * valor6;
-        $("#resultado3").val(multiplicar);
-    });
+            var resultado = operacao(a, b);
+            if (Number.isFinite(resultado)) {
+                mostrar(saida, formatar(resultado), false);
+            } else {
+                mostrar(saida, b === 0 ? "Divisão por zero" : "Número muito grande", true);
+            }
+        });
 
-    $("#BtDividir").click(function()
-    {
-        var valor7 = parseInt($("#valor7").val());
-        var valor8 = parseInt($("#valor8").val());
+        conta.on("input", function () {
+            mostrar(saida, "", false);
+        });
 
-        var dividir = valor7 / valor8;
-        $("#resultado4").val(dividir);
-    });
+        $(limpar).on("click", function () {
+            $(campo1).val("").trigger("focus");
+            $(campo2).val("");
+            mostrar(saida, "", false);
+        });
+    }
 
-    $("#Limpar1").click(function(){
-
-        var a ="";
-        $("#valor1").val(a);
-        $("#valor2").val(a);
-        $("#resultado1").val(a);
-    });
-
-    $("#Limpar2").click(function()
-    {
-        var b ="";
-        $("#valor3").val(b);
-        $("#valor4").val(b);
-        $("#resultado2").val(b);
-    });
-
-    $("#Limpar3").click(function()
-    {
-        var c ="";
-        $("#valor5").val(c);
-        $("#valor6").val(c);
-        $("#resultado3").val(c);
-    });
-
-    $("#Limpar4").click(function()
-    {
-        var d ="";
-        $("#valor5").val(d);
-        $("#valor6").val(d);
-        $("#resultado3").val(d);
-    });
-
-
-
-
+    configurar("#BtSomar", "#Limpar1", "#valor1", "#valor2", "#resultado1", function (a, b) { return a + b; });
+    configurar("#BtSubtrair", "#Limpar2", "#valor3", "#valor4", "#resultado2", function (a, b) { return a - b; });
+    configurar("#BtMultiplicar", "#Limpar3", "#valor5", "#valor6", "#resultado3", function (a, b) { return a * b; });
+    configurar("#BtDividir", "#Limpar4", "#valor7", "#valor8", "#resultado4", function (a, b) { return a / b; });
 });

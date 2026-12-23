@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Calculadora</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="formatacao.css">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" defer></script>
+    <script src="func.js" defer></script>
+</head>
+<body>
+    <main class="calculadora">
+        <h1>Calculadora</h1>
+
+        <form class="conta" aria-label="Soma" autocomplete="off">
+            <input class="valores" type="text" inputmode="decimal" id="valor1" aria-label="Primeiro valor">
+            <button class="botaoOperacao" type="submit" id="BtSomar" aria-label="Somar">+</button>
+            <input class="valores" type="text" inputmode="decimal" id="valor2" aria-label="Segundo valor">
+            <span class="igual" aria-hidden="true">=</span>
+            <output class="resultados" id="resultado1" for="valor1 valor2"></output>
+            <button class="botaoLimpar" type="button" id="Limpar1">Limpar</button>
+        </form>
+
+        <form class="conta" aria-label="Subtração" autocomplete="off">
+            <input class="valores" type="text" inputmode="decimal" id="valor3" aria-label="Primeiro valor">
+            <button class="botaoOperacao" type="submit" id="BtSubtrair" aria-label="Subtrair">−</button>
+            <input class="valores" type="text" inputmode="decimal" id="valor4" aria-label="Segundo valor">
+            <span class="igual" aria-hidden="true">=</span>
+            <output class="resultados" id="resultado2" for="valor3 valor4"></output>
+            <button class="botaoLimpar" type="button" id="Limpar2">Limpar</button>
+        </form>
+
+        <form class="conta" aria-label="Multiplicação" autocomplete="off">
+            <input class="valores" type="text" inputmode="decimal" id="valor5" aria-label="Primeiro valor">
+            <button class="botaoOperacao" type="submit" id="BtMultiplicar" aria-label="Multiplicar">×</button>
+            <input class="valores" type="text" inputmode="decimal" id="valor6" aria-label="Segundo valor">
+            <span class="igual" aria-hidden="true">=</span>
+            <output class="resultados" id="resultado3" for="valor5 valor6"></output>
+            <button class="botaoLimpar" type="button" id="Limpar3">Limpar</button>
+        </form>
+
+        <form class="conta" aria-label="Divisão" autocomplete="off">
+            <input class="valores" type="text" inputmode="decimal" id="valor7" aria-label="Primeiro valor">
+            <button class="botaoOperacao" type="submit" id="BtDividir" aria-label="Dividir">÷</button>
+            <input class="valores" type="text" inputmode="decimal" id="valor8" aria-label="Segundo valor">
+            <span class="igual" aria-hidden="true">=</span>
+            <output class="resultados" id="resultado4" for="valor7 valor8"></output>
+            <button class="botaoLimpar" type="button" id="Limpar4">Limpar</button>
+        </form>
+    </main>
+</body>
+</html>
